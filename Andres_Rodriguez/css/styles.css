@@ -1,0 +1,260 @@
+/*ESTILOS PARA LA BIOGRAFIA*/
+
+/*Crear Variables para los colores*/
+:root{
+    --fondo: #F4F9FB;
+    --blanco: #FFFFFF;
+    --texto: #3a2222;
+    --rosado: #E6408F;
+    --rosado-oscuro: #A3135F;
+    --rosado-claro: #FFE6F1;
+    --verde: #2FB872;
+    --verde-oscuro: #166B45;
+    --verde-claro: #E2F8EC;
+    --cyan: #1CB5C9;
+    --cyan-oscuro: #0B6477;
+    --cyan-claro: #DFF6FA;
+}
+
+/*TIPOS DE SELECTORES*/
+/*Universal*/
+*{
+    margin: 0; /*Es el espacio por fuera del elemento*/
+    padding: 0; /*Es el espacio por dentro del elemento*/
+    box-sizing: border-box; /*Al poner un width el tamaño incluya el padding y el border*/
+}
+
+/*SELECTOR DE TIPO - ETIQUETAS*/
+html{
+    scroll-behavior: smooth; /*nueva, se hace clic en un enlace del menú y la pagina se desplaza suavemente*/
+}
+
+body{
+    font-family: system-ui, sans-serif; /*el tipo de letra, la letra del sistema y el respaldo*/
+    font-size: 1rem; /*el tamaño de letra normal*/
+    line-height: 1.6; /*nueva, es la altura de cada linea: 1.6 veces el tamaño de letra y mas espacio entre renglones y se lee mejor*/
+    color: var(--texto); 
+    background-color: var(--fondo);/*Es el fondo de la pág*/
+}
+
+h1, h2, h3, h4{
+    font-family: "Metamorphous", serif; /*Pone la fuente a los títulos*/
+    font-weight: normal; /*evita la negrita que traen los titulos x defecto*/
+}
+
+h2{
+    color: var(--rosado-oscuro);
+    border-bottom: 3px solid var(--cyan); /*Dibuja una linea denajo de del h2, los 3px son el grosor de la línea*/
+    display: inline-block; /*Hace que la linea mida solo lo que mide el texto*/
+    margin-bottom: .5em; /*Deja un espacio debajo del título*/
+}
+
+h3{
+    color: var(--verde-oscuro);
+    margin-top: 1em; /*los separa del parrafo anterior*/
+}
+
+h4{
+    color: var(--cyan-oscuro);
+    margin-top: 1em;
+}
+
+p, ul, dl, figure{
+    margin-bottom: 1rem; /*Deja un espacio debajo de los elementos, sin esto todo estaría pegado*/
+}
+
+ul{
+    padding-left: 1.5rem; /*deja espacio a la izquierda de las listas para que se vean las viñetas ya que el * se las había quitado*/
+}
+
+dd{
+    margin-left: 1.5rem; /*Da sangria a los alias de "Mi grupo de amigos" hacia la derecha para que se vean bajo cada nombre*/
+}
+
+hr{
+    display: none; /*Oculta las líneas porque ahora las tarjetas ya separan las secciones. display: none quita el elemento de la vista*/
+}
+
+img{
+    max-width: 100%; /*La imagen nunca se sale de su contenedor*/
+    height: auto; /*Mantiene la proporción, así no se deforma*/
+    border-radius: 12px; /*Son las esquinas redondeadas*/
+    filter: grayscale(40%); /*nueva, las imágenes se ven con 40% de gris*/
+    transition: .4s; /*transicion, los cambios tardan 0.4 segundos en vez de ser instantáneos*/
+}
+
+img:hover{ /*hover signica cuando el mouse está sobre la imagen */
+    filter: none; /*Cuando el mouse está sobre la imagen se quita el filtro de gris*/
+    transform: rotate(-1deg) scale(1.08); /*nueva, cuando el mouse está sobre la imagen se aplica la transformación*/
+}
+
+iframe{
+    max-width: 100%; /*sirve para que los videos de YouTube no se salen de su espacio*/
+}
+
+figure{
+    text-align: center; /*centra la imagen y su texto*/
+}
+
+figcaption{
+    font-style: italic; /*El texto bajo las fotos va en cursiva*/
+    opacity: .75; /*Nueva, la transparencia: 75% visible, así se ve más suave*/
+}
+
+th{
+    color: var(--verde-oscuro); 
+    background-color: var(--verde-claro);/*Las celdas de encabezado de tablas ("Nombre", "Edad"…) tienen letra verde oscura y fondo verde claro.*/
+}
+
+summary{
+    color: var(--rosado-oscuro); /*es el texto de "Ver mi biografía", va en rosa oscuro*/
+    cursor: pointer; /*Nueva, cambia el mouse a manito para avisar que se puede hacer clic*/
+}
+
+a{
+    color: var(--cyan-oscuro); /*Los enlaces van en cyan oscuro*/
+}
+
+progress{
+    width: 40%; /*la barra de avance mide el 40% del ancho de su contenedor*/
+}
+
+blockquote{ /*Mi frase y mi talento*/
+    margin: 1rem 0; /*Son dos valores: 1rem arriba y abajo, 0 a los lados*/
+    padding: .5rem 1rem; /*5rem arriba y abajo, 1rem a izquierda y derecha, dentro de la caja*/
+    background-color: var(--cyan-claro); /*Es el color de fondo de la caja*/
+    border-left: 5px solid var(--cyan); /*Es la línea solo del lado izquierdo*/
+    border-radius: 8px; /*Es la curvita de la línea*/
+}
+
+blockquote p{
+    color: var(--cyan-oscuro); /*Cambia solo el color de los párrafos que están dentro de esta caja*/
+}
+
+/*SELECTOR DE TIPO ASIDE*/
+aside{ /*Dato curioso*/
+    margin: 1rem 0; /*Son dos valores: 1rem arriba y abajo, 0 a los lados*/
+    padding: .5rem 1rem; /*5rem arriba y abajo, 1rem a izquierda y derecha, dentro de la caja*/
+    background-color: var(--rosado-claro); /*Es el color de fondo de la caja*/
+    border-left: 5px solid var(--rosado); /*Es la línea solo del lado izquierdo*/
+    border-radius: 8px; /*Es la curvita de la línea*/
+}
+
+aside p{
+    color: var(--rosado-oscuro); /*Cambia solo el color de los párrafos que están dentro de esta caja*/
+}
+
+/*SELECTOR DE CLASE*/
+.encabezado{  /*Es la clase para el <header>*/
+    min-height: 30vh; /*Mide como mínimo el 30% del alto de la ventana*/
+    padding: 3vmax 5vw; /*3vmax arriba y abajo (3% del lado mayor de la ventana) y 5vw a los lados (5% del ancho)*/
+    background: linear-gradient(135deg, var(--rosado-claro), var(--cyan-claro)); /*Degradado en diagonal, de un color a otro*/
+    border-bottom: 6px solid var(--verde); /*Es la línea verde debajo*/
+    border-radius: 0 0 25px 25px; /*Son los cuatro valores (arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda). Redondea solo las esquinas de abajo*/
+}
+
+.encabezado h1{
+    font-size: 3rem; /*Hace el título grande*/
+    color: var(--rosado-oscuro); /*Cambia el color del título*/
+    letter-spacing: .05em; /*Nueva, agrega espacio entre las letras*/
+}
+
+.nav-bar{ /*Los enlaces son el Sobre mi, Mi biografia, etc*/
+    position: sticky; /*nueva, el menú se queda pegado arriba de la pantalla al bajar*/
+    top: 0; /*0 dice a cuántos píxeles del borde se pega*/
+    display: flex; /*Pone los enlaces en una fila, uno al lado del otro*/   
+    justify-content: center; /*Los centra*/
+    gap: 1rem; /*Es el espacio entre enlaces*/
+    margin: 1.5rem 5vw 0; /*1.5rem arriba, 5vw a los lados, 0 abajo*/   
+    padding: 15px 30px; /*15px arriba y abajo, 30px a izquierda y derecha*/
+    background: linear-gradient(135deg, var(--verde-claro), var(--cyan-claro)); /*Degradado en diagonal*/
+    border: 2px solid var(--cyan); /*Borde sólido del color cyan*/
+    border-radius: 12px; /*Esquinas redondeadas*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .15); /*Sombra suave*/
+}
+
+.nav-enlace{
+    color: var(--texto); /*Color del texto de los enlaces*/
+    text-decoration: none; /*Quita el subrayado del enlace*/
+    padding: .3em .9em; /*Es el espacio alrededor del texto*/
+    border-radius: 20px; /*Pone las esquinas redondeadas*/
+    transition: background-color 300ms; /*Transición suave al cambiar el color de fondo*/
+}
+
+.nav-enlace:hover{
+    color: var(--blanco); 
+    background-color: var(--rosado-oscuro); /*al pasar el mouse por encima se pone de color rosado oscuro*/
+}
+
+.tarjeta{ /*Convierte cada sección en una caja blanca con espacio interno, esquinas redondeadas, sombra suave y una línea de color arriba*/
+    padding: 1.5rem;
+    background-color: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .1); 
+    border-top: 5px solid var(--rosado);
+}
+
+.texto-verde{
+    color: var(--verde-oscuro); /*Cambia el color de la letra*/
+}
+
+.texto-rosa{
+    color: var(--rosado-oscuro); /*Cambia el color de la letra*/
+}
+
+.texto-cyan{
+    color: var(--cyan-oscuro); /*Cambia el color de la letra*/
+}
+
+.galeria{
+    border-spacing: 20px; /*Nueva, agrega espacio entre las celdas para que las imagenes no se peguen*/
+}
+
+.galeria td{
+    border: 3px solid var(--cyan); /*Cambia el color del borde*/
+    border-radius: 8px; /*Redondea las esquinas*/
+    vertical-align: top; /*Nueva, alinea el contenido hacia arriba*/
+}
+
+/*SELECTOR DE ID*/
+#contenedor-principal{
+    display: flex; /*apila las secciones de arriba hacia abajo*/
+    flex-direction: column;
+    gap: 30px; /*Espacio entre las secciones*/
+    max-width: 90ch; /*Ancho máximo del contenedor*/
+    margin: 2rem auto; /*Margen automático para centrar*/
+    padding: 0 1rem; /*Relleno interno*/
+}
+
+#biografia{
+    border-top-color: var(--verde); /*cambia solo el color de la línea de arriba de la tarjeta*/
+}
+
+#gustos{
+    border-top-color: var(--cyan); /*cambia solo el color de la línea de arriba de la tarjeta*/
+}
+
+#contacto{
+    border-top-color: var(--verde); /*cambia solo el color de la línea de arriba de la tarjeta*/
+}
+
+#video{
+    text-align: center; /*Solo centra el video de la sección Estudios*/
+}
+
+/*SELECTOR TIPO FOOTER*/
+#pie-pagina{
+    margin: 0 5vw 1.5rem; /*Margen automático para centrar*/
+    padding: 5mm; /*Relleno interno*/
+    text-align: center; /*Centra el texto del footer*/
+    font-size: .8em; /*Letra al 80% del tamaño normal*/
+    background: linear-gradient(135deg, var(--rosado-claro), var(--cyan-claro)); /*Degradado en diagonal, de un color a otro*/
+    border-top: 4px solid var(--verde); /*Línea de color arriba*/
+    border-radius: 12px; /*Redondea las esquinas*/
+}
+
+#pie-pagina img{
+    width: 9vmin; /*Ancho de la imagen*/
+    min-width: 40px; /*Ancho mínimo de la imagen*/
+    opacity: .75; /*Opacidad de la imagen*/
+}
